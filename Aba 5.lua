@@ -14,6 +14,7 @@ return function(ContentContainer)
         button.Size = UDim2.new(1, -20, 0, 50)
         button.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
         button.BorderSizePixel = 0
+        button.Text = ""
         button.Parent = parent
         
         local corner = Instance.new("UICorner")
@@ -42,19 +43,13 @@ return function(ContentContainer)
         arrow.TextXAlignment = Enum.TextXAlignment.Right
         arrow.Parent = button
         
-        local clickButton = Instance.new("TextButton")
-        clickButton.Size = UDim2.new(1, 0, 1, 0)
-        clickButton.BackgroundTransparency = 1
-        clickButton.Text = ""
-        clickButton.Parent = button
+        button.MouseButton1Click:Connect(callback)
         
-        clickButton.MouseButton1Click:Connect(callback)
-        
-        clickButton.MouseEnter:Connect(function()
+        button.MouseEnter:Connect(function()
             button.BackgroundColor3 = Color3.fromRGB(70, 70, 70)
         end)
         
-        clickButton.MouseLeave:Connect(function()
+        button.MouseLeave:Connect(function()
             button.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
         end)
         
